@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="pl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,25 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060913;
-      --bg-elevated: #0d1326;
-      --bg-card: #121a33;
-      --bg-card-hover: #182242;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --gold: #f59e0b;
-      --badge-bg: rgba(225, 29, 72, 0.16);
-      --badge-text: #fda4af;
-      --nav-bg: rgba(6, 9, 19, 0.85);
-      --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    html[data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
+      --bg: #ffffff;
+      --bg-elevated: #f8fafc;
       --bg-card: #ffffff;
       --bg-card-hover: #f1f5f9;
       --border: #e2e8f0;
@@ -39,7 +22,7 @@
       --gold: #d97706;
       --badge-bg: #fee2e2;
       --badge-text: #b91c1c;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.94);
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
@@ -76,49 +59,6 @@
       max-width: 1220px;
       margin: 0 auto;
       padding: 0 24px;
-    }
-
-    /* Pasek podglądu prototypu */
-    .prototype-bar {
-      background: #111827;
-      color: #e5e7eb;
-      font-size: 13px;
-      padding: 8px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .prototype-bar strong {
-      color: #ffffff;
-    }
-
-    .theme-switcher {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 4px;
-    }
-
-    .theme-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .theme-btn.active {
-      background: #e11d48;
-      color: #ffffff;
     }
 
     /* Nawigacja – 1 rząd, bez nakładania */
@@ -733,15 +673,6 @@
 </head>
 <body>
 
-  <!-- Pasek pomocniczy prototypu -->
-  <div class="prototype-bar">
-    <span><strong>Prototyp nowej strony głównej TKI</strong> – podgląd lokalny z przełącznikiem dwóch kierunków wizualnych</span>
-    <div class="theme-switcher" role="group" aria-label="Wybór motywu wizualnego">
-      <button class="theme-btn active" data-set-theme="dark">Kierunek A: Ciemna scena</button>
-      <button class="theme-btn" data-set-theme="light">Kierunek B: Jasny editorial</button>
-    </div>
-  </div>
-
   <!-- Uporządkowana, jednowierszowa nawigacja -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -1058,17 +989,6 @@
   </footer>
 
   <script>
-    // Przełącznik Kierunek A (Ciemna scena) vs Kierunek B (Jasny editorial)
-    const themeBtns = document.querySelectorAll("[data-set-theme]");
-    themeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const theme = btn.getAttribute("data-set-theme");
-        document.documentElement.setAttribute("data-theme", theme);
-        themeBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
-    });
-
     // Menu mobilne
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
