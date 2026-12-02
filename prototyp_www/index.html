@@ -749,7 +749,7 @@
         <img src="assets/logo.jpg" alt="Logo Teatru Komedii Impro" />
         <span class="brand-text">
           <span class="brand-title">Teatr Komedii Impro</span>
-          <span class="brand-sub">Łódź • Warszawa</span>
+          <span class="brand-sub">OFF Piotrkowska • Łódź</span>
         </span>
       </a>
 
@@ -774,7 +774,7 @@
     <img src="assets/hero.jpg" alt="Aktorzy Teatru Komedii Impro na scenie w świetle reflektorów" class="hero-bg" />
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <div class="hero-eyebrow">Scena OFF Piotrkowska w Łodzi &bull; Scena Warszawska na Ursynowie</div>
+      <div class="hero-eyebrow">Scena OFF Piotrkowska &bull; ul. Piotrkowska 138/140, Łódź</div>
       <h1>Komedia, która powstaje <em>na Twoich oczach</em></h1>
       <p class="hero-desc">
         Bez scenariusza, bez dubli i bez dwóch takich samych wieczorów. Podsuwasz nam temat, a my zamieniamy go w pełen zwrotów akcji spektakl improwizowany.
@@ -786,7 +786,7 @@
       <div class="hero-stats">
         <div><strong>100% na żywo</strong> Każdy spektakl grany tylko raz</div>
         <div><strong>9,8 / 10</strong> Średnia ocena widzów</div>
-        <div><strong>2 miasta</strong> Gramy w Łodzi i w Warszawie</div>
+        <div><strong>OFF Piotrkowska</strong> Własna scena w sercu Łodzi</div>
       </div>
     </div>
   </section>
@@ -798,18 +798,12 @@
         <div>
           <div class="section-kicker">Gramy w tym miesiącu</div>
           <h2 class="section-title">Repertuar – grudzień 2026</h2>
-          <p class="section-lead">Wybierz miasto lub rodzaj wydarzenia. Bezpośredni zakup biletów przez oficjalny kanał Biletomat.</p>
+          <p class="section-lead">Wybierz kategorię wydarzenia. Bezpośredni zakup biletów przez oficjalny kanał Biletomat.</p>
         </div>
         <a href="https://tki.kajetanowczarek.me/recent.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Pobierz repertuar (PDF)</a>
       </div>
 
       <div class="filters-bar">
-        <div class="filter-group" id="cityFilters">
-          <span class="filter-label">Miasto:</span>
-          <button class="filter-chip active" data-city="all">Wszystkie</button>
-          <button class="filter-chip" data-city="lodz">Łódź (OFF Piotrkowska)</button>
-          <button class="filter-chip" data-city="warszawa">Warszawa (Ursynów)</button>
-        </div>
         <div class="filter-group" id="typeFilters">
           <span class="filter-label">Kategoria:</span>
           <button class="filter-chip active" data-type="all">Wszystkie</button>
@@ -884,21 +878,21 @@
         </article>
 
         <!-- Karta 4 -->
-        <article class="event-card" data-city="warszawa" data-type="adult">
+        <article class="event-card" data-city="lodz" data-type="adult">
           <div class="event-media">
-            <img src="assets/wilkolaki.jpg" alt="Spektakl Wilkołaki w Warszawie" />
+            <img src="assets/wilkolaki.jpg" alt="Spektakl Wilkołaki w Teatrze Komedii Impro" />
             <span class="event-date-pill">nd, 6 gru &bull; 19:00</span>
-            <span class="event-city-pill">Warszawa</span>
+            <span class="event-city-pill">Łódź</span>
           </div>
           <div class="event-body">
             <div class="event-meta">
-              <span>Scena Ursynów</span>
+              <span>Spektakl dla dorosłych</span>
               <span class="event-rating">★ 9,8 / 10</span>
             </div>
             <h3 class="event-title">Wilkołaki – horror improwizowany</h3>
             <p class="event-desc">Średniowieczna osada pod klątwą Krwawego Księżyca. Publiczność decyduje, komu zaufać, a kogo posłać na szafot.</p>
             <div class="event-footer">
-              <div class="event-price">80 zł <span>Dom Sztuki Ursynów</span></div>
+              <div class="event-price">80 zł <span>miejsca na widowni</span></div>
               <a href="https://biletomat.pl/wydarzenia/w/lodz/w/teatr-komedii-impro-w-lodzi" target="_blank" rel="noopener" class="btn btn-primary">Kup bilet</a>
             </div>
           </div>
@@ -1030,9 +1024,8 @@
         </div>
 
         <div class="footer-col">
-          <h4>Nasze sceny</h4>
+          <h4>Nasza scena</h4>
           <p><strong>Łódź:</strong><br />Scena OFF Piotrkowska<br />ul. Piotrkowska 138/140</p>
-          <p><strong>Warszawa:</strong><br />Scena Warszawska Domu Sztuki na Ursynowie</p>
         </div>
 
         <div class="footer-col">
@@ -1084,8 +1077,7 @@
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Filtry repertuaru (Miasto + Kategoria)
-    let activeCity = "all";
+    // Filtry repertuaru (Kategoria)
     let activeType = "all";
     let expandedAll = false;
 
@@ -1093,35 +1085,23 @@
     const showMoreBtn = document.getElementById("showMoreBtn");
 
     function applyFilters() {
-      let visibleCount = 0;
       cards.forEach((card) => {
-        const matchCity = activeCity === "all" || card.dataset.city === activeCity;
         const matchType = activeType === "all" || card.dataset.type === activeType;
         const isExtra = card.classList.contains("extra-card");
 
-        if (matchCity && matchType && (expandedAll || !isExtra || activeCity !== "all" || activeType !== "all")) {
+        if (matchType && (expandedAll || !isExtra || activeType !== "all")) {
           card.classList.remove("hidden");
-          visibleCount++;
         } else {
           card.classList.add("hidden");
         }
       });
 
-      if (activeCity !== "all" || activeType !== "all" || expandedAll) {
+      if (activeType !== "all" || expandedAll) {
         showMoreBtn.style.display = "none";
       } else {
         showMoreBtn.style.display = "inline-flex";
       }
     }
-
-    document.querySelectorAll("#cityFilters .filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#cityFilters .filter-chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeCity = chip.dataset.city;
-        applyFilters();
-      });
-    });
 
     document.querySelectorAll("#typeFilters .filter-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
